@@ -1,0 +1,378 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "streams",
+    "result": [
+      {
+        "stream": {
+          "service_name": "codex-app-server",
+          "originator": "codex-tui",
+          "terminal_type": "iTerm.app/3.6.6",
+          "conversation_id": "conv-1",
+          "user_email": "dave@example.com",
+          "user_account_id": "00000000-0000-4000-8000-0000000000aa",
+          "auth_mode": "Chatgpt",
+          "app_version": "0.171.0",
+          "model": "gpt-6-astra",
+          "slug": "gpt-6-astra",
+          "env": "production",
+          "host_name": "dave-laptop",
+          "detected_level": "info",
+          "scope_name": "codex_otel.log_only",
+          "event_name": "codex.user_prompt",
+          "prompt_length": "69",
+          "prompt": "[REDACTED]",
+          "event_timestamp": "2026-10-27T11:00:00.000Z"
+        },
+        "values": [
+          [
+            "1793098800000000000",
+            ""
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "service_name": "codex-app-server",
+          "originator": "codex-tui",
+          "terminal_type": "iTerm.app/3.6.6",
+          "conversation_id": "conv-1",
+          "user_email": "dave@example.com",
+          "user_account_id": "00000000-0000-4000-8000-0000000000aa",
+          "auth_mode": "Chatgpt",
+          "app_version": "0.171.0",
+          "model": "gpt-6-astra",
+          "slug": "gpt-6-astra",
+          "env": "production",
+          "host_name": "dave-laptop",
+          "detected_level": "info",
+          "scope_name": "codex_otel.log_only",
+          "event_name": "codex.sse_event",
+          "event_kind": "response.completed",
+          "input_token_count": "2",
+          "output_token_count": "0",
+          "cached_token_count": "0",
+          "cache_write_token_count": "0",
+          "reasoning_token_count": "0",
+          "tool_token_count": "2",
+          "model_reasoning_effort": "medium",
+          "ttft_ms": "4328",
+          "event_timestamp": "2026-10-27T11:00:01.000Z"
+        },
+        "values": [
+          [
+            "1793098801000000000",
+            ""
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "service_name": "codex-app-server",
+          "originator": "codex-tui",
+          "terminal_type": "iTerm.app/3.6.6",
+          "conversation_id": "conv-1",
+          "user_email": "dave@example.com",
+          "user_account_id": "00000000-0000-4000-8000-0000000000aa",
+          "auth_mode": "Chatgpt",
+          "app_version": "0.171.0",
+          "model": "gpt-6-astra",
+          "slug": "gpt-6-astra",
+          "env": "production",
+          "host_name": "dave-laptop",
+          "detected_level": "info",
+          "scope_name": "codex_otel.log_only",
+          "event_name": "codex.sse_event",
+          "event_kind": "response.completed",
+          "input_token_count": "21032",
+          "output_token_count": "30",
+          "cached_token_count": "6912",
+          "cache_write_token_count": "0",
+          "reasoning_token_count": "4",
+          "tool_token_count": "21062",
+          "model_reasoning_effort": "medium",
+          "ttft_ms": "1200",
+          "event_timestamp": "2026-10-27T11:00:05.000Z"
+        },
+        "values": [
+          [
+            "1793098805000000000",
+            ""
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "service_name": "codex-app-server",
+          "originator": "codex-tui",
+          "terminal_type": "iTerm.app/3.6.6",
+          "conversation_id": "conv-1",
+          "user_email": "dave@example.com",
+          "user_account_id": "00000000-0000-4000-8000-0000000000aa",
+          "auth_mode": "Chatgpt",
+          "app_version": "0.171.0",
+          "model": "gpt-6-astra",
+          "slug": "gpt-6-astra",
+          "env": "production",
+          "host_name": "dave-laptop",
+          "detected_level": "info",
+          "scope_name": "codex_otel.log_only",
+          "event_name": "codex.tool_result",
+          "tool_name": "exec",
+          "tool_namespace": "functions",
+          "call_id": "call_1",
+          "duration_ms": "149",
+          "success": "true",
+          "agent_name": "/root",
+          "tool_result_seq": "2",
+          "mcp_server": "",
+          "mcp_server_origin": "",
+          "arguments": "text(await tools.exec_command({cmd:\"cat a.txt\"}))",
+          "output": "hello",
+          "event_timestamp": "2026-10-27T11:00:06.000Z"
+        },
+        "values": [
+          [
+            "1793098806000000000",
+            ""
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "service_name": "codex-app-server",
+          "originator": "codex-tui",
+          "terminal_type": "iTerm.app/3.6.6",
+          "conversation_id": "conv-1",
+          "user_email": "dave@example.com",
+          "user_account_id": "00000000-0000-4000-8000-0000000000aa",
+          "auth_mode": "Chatgpt",
+          "app_version": "0.171.0",
+          "model": "gpt-6-astra",
+          "slug": "gpt-6-astra",
+          "env": "production",
+          "host_name": "dave-laptop",
+          "detected_level": "info",
+          "scope_name": "codex_otel.log_only",
+          "event_name": "codex.tool_result",
+          "tool_name": "exec_command",
+          "tool_namespace": "functions",
+          "call_id": "exec-1",
+          "duration_ms": "54",
+          "success": "true",
+          "agent_name": "/root",
+          "tool_result_seq": "1",
+          "mcp_server": "",
+          "mcp_server_origin": "",
+          "arguments": "{\"cmd\":\"cat a.txt\"}",
+          "output": "hello",
+          "event_timestamp": "2026-10-27T11:00:07.000Z"
+        },
+        "values": [
+          [
+            "1793098807000000000",
+            ""
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "service_name": "codex-app-server",
+          "originator": "codex-tui",
+          "terminal_type": "iTerm.app/3.6.6",
+          "conversation_id": "conv-1",
+          "user_email": "dave@example.com",
+          "user_account_id": "00000000-0000-4000-8000-0000000000aa",
+          "auth_mode": "Chatgpt",
+          "app_version": "0.171.0",
+          "model": "gpt-6-astra",
+          "slug": "gpt-6-astra",
+          "env": "production",
+          "host_name": "dave-laptop",
+          "detected_level": "info",
+          "scope_name": "codex_otel.log_only",
+          "event_name": "codex.tool_result",
+          "tool_name": "apply_patch",
+          "tool_namespace": "functions",
+          "call_id": "exec-2",
+          "duration_ms": "41",
+          "success": "false",
+          "agent_name": "/root",
+          "tool_result_seq": "3",
+          "mcp_server": "",
+          "mcp_server_origin": "",
+          "event_timestamp": "2026-10-27T11:00:08.000Z"
+        },
+        "values": [
+          [
+            "1793098808000000000",
+            ""
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "service_name": "codex-app-server",
+          "originator": "codex-tui",
+          "terminal_type": "iTerm.app/3.6.6",
+          "conversation_id": "conv-1",
+          "user_email": "dave@example.com",
+          "user_account_id": "00000000-0000-4000-8000-0000000000aa",
+          "auth_mode": "Chatgpt",
+          "app_version": "0.171.0",
+          "model": "gpt-6-astra",
+          "slug": "gpt-6-astra",
+          "env": "production",
+          "host_name": "dave-laptop",
+          "detected_level": "info",
+          "scope_name": "codex_otel.log_only",
+          "event_name": "codex.tool_decision",
+          "tool_name": "exec_command",
+          "tool_namespace": "functions",
+          "call_id": "exec-3",
+          "decision": "denied",
+          "source": "User",
+          "event_timestamp": "2026-10-27T11:00:09.000Z"
+        },
+        "values": [
+          [
+            "1793098809000000000",
+            ""
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "service_name": "codex-app-server",
+          "originator": "codex-tui",
+          "terminal_type": "iTerm.app/3.6.6",
+          "conversation_id": "conv-1",
+          "user_email": "dave@example.com",
+          "user_account_id": "00000000-0000-4000-8000-0000000000aa",
+          "auth_mode": "Chatgpt",
+          "app_version": "0.171.0",
+          "model": "codex-auto-review",
+          "slug": "codex-auto-review",
+          "env": "production",
+          "host_name": "dave-laptop",
+          "detected_level": "info",
+          "scope_name": "codex_otel.log_only",
+          "event_name": "codex.sse_event",
+          "event_kind": "response.completed",
+          "input_token_count": "1000",
+          "output_token_count": "10",
+          "cached_token_count": "0",
+          "cache_write_token_count": "0",
+          "reasoning_token_count": "0",
+          "tool_token_count": "1010",
+          "event_timestamp": "2026-10-27T11:00:10.000Z"
+        },
+        "values": [
+          [
+            "1793098810000000000",
+            ""
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "service_name": "codex-app-server",
+          "originator": "codex-tui",
+          "terminal_type": "iTerm.app/3.6.6",
+          "conversation_id": "conv-1",
+          "user_email": "dave@example.com",
+          "user_account_id": "00000000-0000-4000-8000-0000000000aa",
+          "auth_mode": "Chatgpt",
+          "app_version": "0.171.0",
+          "model": "gpt-6-astra",
+          "slug": "gpt-6-astra",
+          "env": "production",
+          "host_name": "dave-laptop",
+          "detected_level": "info",
+          "scope_name": "codex_otel.log_only",
+          "event_name": "codex.sse_event",
+          "event_kind": "response.failed",
+          "success": "false",
+          "error_message": "stream disconnected before completion",
+          "event_timestamp": "2026-10-27T11:00:11.000Z"
+        },
+        "values": [
+          [
+            "1793098811000000000",
+            ""
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "service_name": "codex-app-server",
+          "originator": "codex_vscode",
+          "terminal_type": "unknown",
+          "conversation_id": "conv-2",
+          "user_email": "erin@example.com",
+          "user_account_id": "00000000-0000-4000-8000-0000000000aa",
+          "auth_mode": "Chatgpt",
+          "app_version": "0.171.0",
+          "model": "gpt-6-luna",
+          "slug": "gpt-6-luna",
+          "env": "production",
+          "host_name": "erin-laptop",
+          "detected_level": "info",
+          "scope_name": "codex_otel.log_only",
+          "event_name": "codex.sse_event",
+          "event_kind": "response.completed",
+          "input_token_count": "15000",
+          "output_token_count": "34",
+          "cached_token_count": "9000",
+          "cache_write_token_count": "0",
+          "reasoning_token_count": "0",
+          "tool_token_count": "15034",
+          "model_reasoning_effort": "low",
+          "service_tier": "priority",
+          "event_timestamp": "2026-10-27T11:00:20.000Z"
+        },
+        "values": [
+          [
+            "1793098820000000000",
+            ""
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "service_name": "codex-app-server",
+          "originator": "codex_vscode",
+          "terminal_type": "unknown",
+          "conversation_id": "conv-2",
+          "user_email": "erin@example.com",
+          "user_account_id": "00000000-0000-4000-8000-0000000000aa",
+          "auth_mode": "Chatgpt",
+          "app_version": "0.171.0",
+          "model": "gpt-6-luna",
+          "slug": "gpt-6-luna",
+          "env": "production",
+          "host_name": "erin-laptop",
+          "detected_level": "info",
+          "scope_name": "codex_otel.log_only",
+          "event_name": "codex.tool_result",
+          "tool_name": "navigate",
+          "tool_namespace": "mcp__playwright",
+          "call_id": "call_9",
+          "duration_ms": "1500",
+          "success": "true",
+          "agent_name": "/root",
+          "tool_result_seq": "1",
+          "mcp_server": "playwright",
+          "mcp_server_origin": "config",
+          "event_timestamp": "2026-10-27T11:00:21.000Z"
+        },
+        "values": [
+          [
+            "1793098821000000000",
+            ""
+          ]
+        ]
+      }
+    ]
+  }
+}

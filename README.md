@@ -15,6 +15,7 @@ the history of this repository has one commit per published version.
 |---|---|
 | [atlassian_admin](atlassian_admin/README.md) | [Atlassian](https://www.atlassian.com/) organization users, roles, groups, product activity and license usage |
 | [atlassian_marketplace](atlassian_marketplace/README.md) | [Atlassian Marketplace](https://marketplace.atlassian.com/) app licenses and sales transactions of a vendor |
+| [coding_agents](coding_agents/README.md) | [Claude Code](https://claude.com/product/claude-code) and [Codex](https://openai.com/codex/) sessions, prompts, model API requests with their tokens and cost, and tool calls, read from the OpenTelemetry events in [Grafana Loki](https://grafana.com/oss/loki/) |
 | [github](github/README.md) | [GitHub](https://github.com/) pull requests, their comments, reviews, commits and state transitions |
 | [harvest](harvest/README.md) | [Harvest](https://www.getharvest.com/) clients, projects, people, timesheet entries, expenses and invoices |
 | [helpscout](helpscout/README.md) | [Help Scout](https://www.helpscout.com/) conversations, messages, satisfaction ratings and custom fields |

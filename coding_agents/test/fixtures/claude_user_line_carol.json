@@ -1,0 +1,45 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "streams",
+    "result": [
+      {
+        "stream": {
+          "detected_level": "unknown",
+          "event_name": "mcp_server_connection",
+          "event_sequence": "90",
+          "event_timestamp": "2026-10-26T20:00:00.000Z",
+          "host_name": "example.com",
+          "observed_timestamp": "1793044800000000000",
+          "organization_id": "00000000-0000-4000-8000-000000000001",
+          "scope_name": "com.anthropic.claude_code.events",
+          "service_name": "claude-code",
+          "service_name_extracted": "claude-code",
+          "session_id": "sess-3",
+          "status": "connected",
+          "terminal_type": "iTerm.app",
+          "transport_type": "http",
+          "user_account_id": "user_carol",
+          "user_account_uuid": "c3333333-3333-4333-8333-333333333333",
+          "user_email": "Carol@Example.com",
+          "user_id": "cccc",
+          "vcs_owner_name": "example",
+          "vcs_provider_name": "github",
+          "vcs_repository_name": "api",
+          "vcs_repository_url_full": "https://github.com/example/api"
+        },
+        "values": [
+          [
+            "1793044800000000000",
+            "claude_code.mcp_server_connection"
+          ]
+        ]
+      }
+    ],
+    "stats": {
+      "summary": {
+        "totalEntriesReturned": 1
+      }
+    }
+  }
+}

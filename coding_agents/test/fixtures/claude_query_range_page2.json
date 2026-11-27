@@ -1,0 +1,340 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "streams",
+    "result": [
+      {
+        "stream": {
+          "cache_creation_tokens": "0",
+          "cache_read_tokens": "1000",
+          "cost_usd": "0.05",
+          "detected_level": "unknown",
+          "duration_ms": "2000",
+          "event_name": "api_request",
+          "event_sequence": "1",
+          "event_timestamp": "2026-10-27T10:30:00.000Z",
+          "input_tokens": "5",
+          "model": "claude-sonnet-5-5",
+          "observed_timestamp": "1793097000000000000",
+          "output_tokens": "50",
+          "prompt_id": "prompt-5",
+          "query_source": "repl_main_thread",
+          "scope_name": "com.anthropic.claude_code.events",
+          "service_name": "claude-code",
+          "service_name_extracted": "claude-code",
+          "session_id": "sess-5",
+          "terminal_type": "iTerm.app",
+          "user_id": "aaaa"
+        },
+        "values": [
+          [
+            "1793097000000000000",
+            "claude_code.api_request"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cache_creation_tokens": "0",
+          "cache_read_tokens": "0",
+          "cost_usd": "0.01",
+          "detected_level": "unknown",
+          "duration_ms": "100",
+          "event_name": "api_request",
+          "event_sequence": "16",
+          "event_timestamp": "2026-10-27T10:00:00.000Z",
+          "host_name": "example.com",
+          "input_tokens": "1",
+          "model": "claude-opus-5-5",
+          "observed_timestamp": "1793095200000000000",
+          "organization_id": "00000000-0000-4000-8000-000000000001",
+          "output_tokens": "1",
+          "prompt_id": "prompt-4",
+          "query_source": "generate_session_title",
+          "scope_name": "com.anthropic.claude_code.events",
+          "service_name": "claude-code",
+          "service_name_extracted": "claude-code",
+          "session_id": "sess-4",
+          "user_id": "dddd"
+        },
+        "values": [
+          [
+            "1793095200000000000",
+            "claude_code.api_request"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "attempt": "1",
+          "detected_level": "unknown",
+          "event_name": "api_refusal",
+          "event_sequence": "15",
+          "event_timestamp": "2026-10-27T09:31:00.000Z",
+          "host_name": "example.com",
+          "model": "claude-sonnet-5-5",
+          "observed_timestamp": "1793093460000000000",
+          "organization_id": "00000000-0000-4000-8000-000000000001",
+          "prompt_id": "prompt-3",
+          "query_source": "repl_main_thread",
+          "scope_name": "com.anthropic.claude_code.events",
+          "service_name": "claude-code",
+          "service_name_extracted": "claude-code",
+          "session_id": "sess-3",
+          "terminal_type": "iTerm.app",
+          "vcs_owner_name": "example",
+          "vcs_provider_name": "github",
+          "vcs_repository_name": "api",
+          "vcs_repository_url_full": "https://github.com/example/api"
+        },
+        "values": [
+          [
+            "1793093460000000000",
+            "claude_code.api_refusal"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cache_creation_tokens": "0",
+          "cache_read_tokens": "0",
+          "cost_usd": "0.3",
+          "detected_level": "unknown",
+          "duration_ms": "9000",
+          "effort": "high",
+          "event_name": "api_request",
+          "event_sequence": "14",
+          "event_timestamp": "2026-10-27T09:30:00.000Z",
+          "host_name": "example.com",
+          "input_tokens": "10",
+          "model": "claude-sonnet-5-5",
+          "observed_timestamp": "1793093400000000000",
+          "organization_id": "00000000-0000-4000-8000-000000000001",
+          "output_tokens": "1000",
+          "prompt_id": "prompt-3",
+          "query_source": "repl_main_thread",
+          "scope_name": "com.anthropic.claude_code.events",
+          "service_name": "claude-code",
+          "service_name_extracted": "claude-code",
+          "session_id": "sess-3",
+          "terminal_type": "iTerm.app",
+          "vcs_owner_name": "example",
+          "vcs_provider_name": "github",
+          "vcs_repository_name": "api",
+          "vcs_repository_url_full": "https://github.com/example/api"
+        },
+        "values": [
+          [
+            "1793093400000000000",
+            "claude_code.api_request"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "cache_creation_tokens": "500",
+          "cache_read_tokens": "50000",
+          "claude_deployment_mode": "1p",
+          "cost_usd": "0.5",
+          "detected_level": "unknown",
+          "duration_ms": "6000",
+          "effort": "medium",
+          "event_name": "api_request",
+          "event_sequence": "13",
+          "event_timestamp": "2026-10-27T09:00:05.000Z",
+          "host_name": "example.com",
+          "input_tokens": "2",
+          "mcp_server_name": "custom",
+          "model": "claude-opus-5-5[1m]",
+          "observed_timestamp": "1793091605000000000",
+          "organization_id": "00000000-0000-4000-8000-000000000001",
+          "output_tokens": "300",
+          "prompt_id": "prompt-2",
+          "query_source": "sdk",
+          "scope_name": "com.anthropic.claude_code.events",
+          "service_name": "claude-code-desktop",
+          "service_name_extracted": "claude-code-desktop",
+          "session_id": "sess-2",
+          "terminal_type": "non-interactive"
+        },
+        "values": [
+          [
+            "1793091605000000000",
+            "claude_code.api_request"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "detected_level": "unknown",
+          "duration_ms": "20",
+          "event_name": "tool_result",
+          "event_sequence": "17",
+          "event_timestamp": "2026-10-27T09:00:04.000Z",
+          "host_name": "example.com",
+          "observed_timestamp": "1793091604000000000",
+          "organization_id": "00000000-0000-4000-8000-000000000001",
+          "prompt_id": "prompt-2",
+          "scope_name": "com.anthropic.claude_code.events",
+          "service_name": "claude-code-desktop",
+          "service_name_extracted": "claude-code-desktop",
+          "session_id": "sess-2",
+          "success": "true",
+          "terminal_type": "non-interactive",
+          "tool_input_size_bytes": "40",
+          "tool_name": "Read",
+          "tool_result_size_bytes": "900",
+          "user_account_id": "user_bob",
+          "user_account_uuid": "b2222222-2222-4222-8222-222222222222",
+          "user_id": "bbbb"
+        },
+        "values": [
+          [
+            "1793091604000000000",
+            "claude_code.tool_result"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "command_name": "clear",
+          "command_source": "builtin",
+          "detected_level": "unknown",
+          "event_name": "user_prompt",
+          "event_sequence": "12",
+          "event_timestamp": "2026-10-27T09:00:00.000Z",
+          "host_name": "example.com",
+          "observed_timestamp": "1793091600000000000",
+          "organization_id": "00000000-0000-4000-8000-000000000001",
+          "prompt": "<REDACTED>",
+          "prompt_id": "prompt-2",
+          "prompt_length": "6",
+          "scope_name": "com.anthropic.claude_code.events",
+          "service_name": "claude-code-desktop",
+          "service_name_extracted": "claude-code-desktop",
+          "session_id": "sess-2",
+          "terminal_type": "non-interactive",
+          "user_account_id": "user_bob",
+          "user_account_uuid": "b2222222-2222-4222-8222-222222222222",
+          "user_email": "bob@example.com",
+          "user_id": "bbbb"
+        },
+        "values": [
+          [
+            "1793091600000000000",
+            "claude_code.user_prompt"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "attempt": "1",
+          "detected_level": "unknown",
+          "duration_ms": "70579",
+          "effort": "high",
+          "error": "Connection error.",
+          "event_name": "api_error",
+          "event_sequence": "11",
+          "event_timestamp": "2026-10-27T08:00:15.000Z",
+          "host_name": "example.com",
+          "model": "claude-opus-5-5",
+          "observed_timestamp": "1793088015000000000",
+          "organization_id": "00000000-0000-4000-8000-000000000001",
+          "prompt_id": "prompt-1",
+          "query_source": "compact",
+          "scope_name": "com.anthropic.claude_code.events",
+          "service_name": "claude-code",
+          "service_name_extracted": "claude-code",
+          "session_id": "sess-1",
+          "speed": "normal",
+          "terminal_type": "iTerm.app",
+          "vcs_owner_name": "example",
+          "vcs_provider_name": "github",
+          "vcs_repository_name": "web-app",
+          "vcs_repository_url_full": "https://github.com/example/web-app"
+        },
+        "values": [
+          [
+            "1793088015000000000",
+            "claude_code.api_error"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "detected_level": "unknown",
+          "event_name": "skill_activated",
+          "event_sequence": "10",
+          "event_timestamp": "2026-10-27T08:00:14.000Z",
+          "host_name": "example.com",
+          "invocation_trigger": "claude-proactive",
+          "observed_timestamp": "1793088014000000000",
+          "organization_id": "00000000-0000-4000-8000-000000000001",
+          "prompt_id": "prompt-1",
+          "scope_name": "com.anthropic.claude_code.events",
+          "service_name": "claude-code",
+          "service_name_extracted": "claude-code",
+          "session_id": "sess-1",
+          "skill_name": "code-review",
+          "skill_source": "userSettings",
+          "terminal_type": "iTerm.app",
+          "user_account_id": "user_alice",
+          "user_account_uuid": "a1111111-1111-4111-8111-111111111111",
+          "user_email": "alice.smith@example.com",
+          "user_id": "aaaa",
+          "vcs_owner_name": "example",
+          "vcs_provider_name": "github",
+          "vcs_repository_name": "web-app",
+          "vcs_repository_url_full": "https://github.com/example/web-app"
+        },
+        "values": [
+          [
+            "1793088014000000000",
+            "claude_code.skill_activated"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "detected_level": "unknown",
+          "duration_ms": "156264",
+          "event_name": "compaction",
+          "event_sequence": "9",
+          "event_timestamp": "2026-10-27T08:00:13.000Z",
+          "host_name": "example.com",
+          "observed_timestamp": "1793088013000000000",
+          "organization_id": "00000000-0000-4000-8000-000000000001",
+          "post_tokens": "21974",
+          "pre_tokens": "373590",
+          "prompt_id": "prompt-1",
+          "scope_name": "com.anthropic.claude_code.events",
+          "service_name": "claude-code",
+          "service_name_extracted": "claude-code",
+          "session_id": "sess-1",
+          "success": "true",
+          "terminal_type": "iTerm.app",
+          "trigger": "auto",
+          "user_account_id": "user_alice",
+          "user_account_uuid": "a1111111-1111-4111-8111-111111111111",
+          "user_email": "alice.smith@example.com",
+          "user_id": "aaaa",
+          "vcs_owner_name": "example",
+          "vcs_provider_name": "github",
+          "vcs_repository_name": "web-app",
+          "vcs_repository_url_full": "https://github.com/example/web-app"
+        },
+        "values": [
+          [
+            "1793088013000000000",
+            "claude_code.compaction"
+          ]
+        ]
+      }
+    ],
+    "stats": {
+      "summary": {
+        "totalEntriesReturned": 10
+      }
+    }
+  }
+}
