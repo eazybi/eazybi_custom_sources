@@ -4,6 +4,8 @@
 // page URL itself.
 
 var PAGE_LIMIT = 100;
+// The most resource ids one users search takes.
+var MAX_RESOURCE_IDS = 20;
 // The workspaces endpoint accepts up to 1000 per page; every product of every site is one workspace.
 var WORKSPACES_PAGE_LIMIT = 250;
 // The canonical Atlassian roles a user can hold on a product workspace. The users search answers no roles,
@@ -33,6 +35,8 @@ var FREE_PLAN_KEY = "free";
 // The products served for a site from a host that is not the site's own, such as the detect.atlassian.com of
 // Guard Detect.
 var OTHER_HOST_PRODUCT_KEYS = ["beacon", "rovo", "townsquare"];
+// The host and the path of a URL, with or without the scheme.
+var URL_PATTERN = /^(?:https?:)?(?:\/\/)?([^\/?#]+)([^?#]*)/i;
 
 // The workspaces API and the product access of the users name some products with different keys, so both
 // go through productKey before they are compared or displayed. The platform "jira" workspace and the
@@ -336,15 +340,17 @@ app.api = {
       replace(/[^A-Za-z0-9_\-.\/ ]/g, "-");
   },
 
+  // The scheme is optional, as the API reference does not show the form of a v1 product access URL: a URL
+  // without it, which would not match, would leave the access of a site of the organization out.
   urlHost(url) {
-    var match = /^https?:\/\/([^\/?#]+)/.exec(String(url || ""));
+    var match = URL_PATTERN.exec(String(url || ""));
     return match ? match[1].toLowerCase() : null;
   },
 
   // "https://bitbucket.org/acme/" → "bitbucket.org/acme": the form a product access URL is compared in.
   normalizedUrl(url) {
-    var match = /^https?:\/\/([^?#]+)/.exec(String(url || ""));
-    return match ? match[1].replace(/\/+$/, "").toLowerCase() : null;
+    var match = URL_PATTERN.exec(String(url || ""));
+    return match ? (match[1] + match[2]).replace(/\/+$/, "").toLowerCase() : null;
   },
 
   // The cloud id of a site ARI ("ari:cloud:jira-software::site/<cloud id>") — how a v2 product access of
@@ -392,6 +398,17 @@ app.api = {
   // all ARIs of the workspace at once (the Jira product is two).
   getRoleAccountIds(directoryId, workspaceAris, roleIds) {
     return this.searchAccountIds(directoryId, {roleIds: roleIds, resourceIds: workspaceAris});
+  },
+
+  // Whether any user of the directory holds one of the roles on any of the workspace ARIs, with one request of a
+  // single result per MAX_RESOURCE_IDS ARIs.
+  hasRoleHolders(directoryId, workspaceAris, roleIds) {
+    for (let start = 0; start < workspaceAris.length; start += MAX_RESOURCE_IDS) {
+      let page = source.postDocument(this.directoryUsersSearchPath(directoryId),
+        {roleIds: roleIds, resourceIds: workspaceAris.slice(start, start + MAX_RESOURCE_IDS), limit: 1});
+      if (page && page.data && page.data.length > 0) return true;
+    }
+    return false;
   },
 
   // The account ids of the users who have access to one workspace with any role, also the ones who never

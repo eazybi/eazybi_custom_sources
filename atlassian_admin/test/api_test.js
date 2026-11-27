@@ -229,6 +229,39 @@ describe("app.api", () => {
     });
   });
 
+  describe("hasRoleHolders", () => {
+    var SEARCH_PATH = "/admin/v2/orgs/org-1/directories/dir-1/users/search";
+    var ARIS = _.range(25).map((index) => `ari:cloud:jira-software::site/site-${index}`);
+
+    function checkBody(aris) {
+      return JSON.stringify({roleIds: ["atlassian/guest"], resourceIds: aris, limit: 1});
+    }
+
+    test("checks at most 20 ARIs per request until a holder is found", () => {
+      mock.post(SEARCH_PATH, {requestBody: checkBody(ARIS.slice(0, 20)), json: {data: [], links: {}}});
+      mock.post(SEARCH_PATH, {requestBody: checkBody(ARIS.slice(20)),
+        json: {data: [{accountId: "acc-bob"}], links: {}}});
+
+      expect(app.api.hasRoleHolders("dir-1", ARIS, ["atlassian/guest"])).toBe(true);
+      expect(mock.requests()).toHaveLength(2);
+    });
+
+    test("stops at the first batch with a holder", () => {
+      mock.post(SEARCH_PATH, {requestBody: checkBody(ARIS.slice(0, 20)),
+        json: {data: [{accountId: "acc-bob"}], links: {}}});
+
+      expect(app.api.hasRoleHolders("dir-1", ARIS, ["atlassian/guest"])).toBe(true);
+      expect(mock.requests()).toHaveLength(1);
+    });
+
+    test("finds no holders when no batch answers one", () => {
+      mock.post(SEARCH_PATH, {requestBody: checkBody(ARIS.slice(0, 20)), json: {data: [], links: {}}});
+      mock.post(SEARCH_PATH, {requestBody: checkBody(ARIS.slice(20)), json: {data: [], links: {}}});
+
+      expect(app.api.hasRoleHolders("dir-1", ARIS, ["atlassian/guest"])).toBe(false);
+    });
+  });
+
   describe("getWorkspaceAccountIds", () => {
     test("returns the account ids of the users with access to the workspace", () => {
       mock.post("/admin/v2/orgs/org-1/directories/dir-1/users/search", {
@@ -384,6 +417,23 @@ describe("app.api", () => {
       expect(app.api.siteCloudId("ari:cloud:jira-software::site/site-acme")).toBe("site-acme");
       expect(app.api.siteCloudId("ari:cloud:trello::workspace/ws-trello")).toBeNull();
       expect(app.api.siteCloudId(null)).toBeNull();
+    });
+  });
+
+  describe("URLs", () => {
+    test("reads the host of a URL with or without the scheme", () => {
+      expect(app.api.urlHost("https://Acme.atlassian.net/wiki")).toBe("acme.atlassian.net");
+      expect(app.api.urlHost("acme.atlassian.net")).toBe("acme.atlassian.net");
+      expect(app.api.urlHost("//acme.atlassian.net")).toBe("acme.atlassian.net");
+      expect(app.api.urlHost("")).toBeNull();
+      expect(app.api.urlHost(null)).toBeNull();
+    });
+
+    test("normalizes a URL with or without the scheme", () => {
+      expect(app.api.normalizedUrl("https://bitbucket.org/Acme/")).toBe("bitbucket.org/acme");
+      expect(app.api.normalizedUrl("bitbucket.org/acme?x=1")).toBe("bitbucket.org/acme");
+      expect(app.api.normalizedUrl("http://acme.atlassian.net")).toBe("acme.atlassian.net");
+      expect(app.api.normalizedUrl(undefined)).toBeNull();
     });
   });
 });

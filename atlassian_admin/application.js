@@ -3,7 +3,7 @@ app.defineApplication({
   name: "Atlassian Admin",
   description: "Imports the users of an Atlassian organization with their admin roles, groups, product" +
     " access and the license plans and seats of the selected Atlassian products.",
-  version: "1.1.0",
+  version: "1.2.0",
   author: "eazyBI",
   license: "MIT",
   defaultCubeName: "Atlassian Admin",
@@ -35,11 +35,9 @@ app.defineApplication({
       type: "checkbox",
       label: "Import product roles",
       clearsMax: true,
-      hint: "Imports the roles of the users on every selected product — user, admin, user access admin," +
-        " contributor, basic, stakeholder, customer and guest — with one extra request per role and" +
-        " product, and finds the product admins." +
-        " Without this option the Admin Role dimension tells apart only org admins, site admins and the" +
-        " users without an admin role."
+      hint: "Imports the roles of the users on the selected products and finds the product admins, which" +
+        " makes the import longer. Without this option the Admin Role dimension tells apart only org" +
+        " admins, site admins and the users without an admin role."
     }
   ]
 });

@@ -4,6 +4,22 @@ All notable changes to the Atlassian Admin custom source application are documen
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-11-25
+
+### Changed
+
+- The managed accounts that are in no directory of the organization are imported only with access to a
+  selected product.
+- The product access of the managed accounts to the products of other organizations is no longer imported
+  under (no site) with all products selected.
+- With the Import product roles option, a role that nobody holds is checked with one request instead of one
+  request per product.
+
+### Fixed
+
+- The product access of a managed account is matched with the sites of the organization also by an address
+  without `https://`.
+
 ## [1.1.0] - 2026-11-17
 
 ### Changed

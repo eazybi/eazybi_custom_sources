@@ -3,7 +3,8 @@
 //
 // The users are driven by the v2 directory search — the v1 org users endpoint answers only the managed
 // accounts, which can be none — and enriched from the v1 endpoint where it answers them. A user only the v1
-// endpoint answers is imported too.
+// endpoint answers is imported only with access to a selected product: the v1 endpoint answers every
+// account of the verified domains of the organization, also one that uses no product of the organization.
 
 var LEFTOVER_BATCH_SIZE = 500;
 // The most rows one importRows call takes.
@@ -33,7 +34,7 @@ var WORKSPACE_ACTIVITY_PRODUCT_KEYS = ["studio"];
 var DATE_ONLY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 var UNKNOWN_STATUS = "(unknown)";
 // The Site member keys are the site keys of the workspace catalog ("site/<cloud id>", or the workspace key of
-// a product without a site), "removed/<cloud id or URL>" of a site the organization no longer has, and this one.
+// a product without a site), "removed/<cloud id>" of a site the organization no longer has, and this one.
 var NO_SITE_KEY = "(no site)";
 var NO_SITE_NAME = "(no site)";
 var REMOVED_SITE_SUFFIX = " (removed)";
@@ -72,7 +73,7 @@ app.importers.users = {
         var lastActiveDates = this.workspaceLastActiveDates(accountIds, workspaces);
         return accountIds.map((accountId) =>
           this.fromOrgUser(v1Users.byAccountId[accountId], workspaces, lastActiveDates));
-      }, shared, progress);
+      }, shared, progress, (user) => user.accesses.some((access) => !access.skipped));
     }
 
     this.markUntrackedGroups(shared.tracking);
@@ -169,17 +170,19 @@ app.importers.users = {
   },
 
   // The users of a batch are built within its importer, as building them reads the Studio activity of the
-  // Studio users, and the import log tells the time of the batch with these requests.
-  importBatch(buildBatch, shared, progress) {
+  // Studio users, and the import log tells the time of the batch with these requests. Only the built users
+  // isImported accepts are imported, while all of them move the progress.
+  importBatch(buildBatch, shared, progress, isImported = () => true) {
     logger.startImport("users");
-    var batch = buildBatch();
+    var built = buildBatch();
+    var batch = built.filter(isImported);
     var rowsOfUsers = batch.map((user) => this.importOne(user, shared)).filter(Boolean);
     dwh.measures.users.importRows(rowsOfUsers.map((rows) => rows.user));
     this.importProductAccessRows(rowsOfUsers.map((rows) => rows.productAccess));
     logger.finishImport("users", batch.length);
 
     progress.imported += batch.length;
-    progress.knownImported += batch.filter((user) => progress.isKnown(user.accountId)).length;
+    progress.knownImported += built.filter((user) => progress.isKnown(user.accountId)).length;
     this.showProgress(progress);
   },
 
@@ -550,7 +553,10 @@ app.importers.users = {
   },
 
   // A v1 product access names its workspace by the product URL — the URL of a site of its own
-  // ("https://bitbucket.org/acme"), or the host of a site.
+  // ("https://bitbucket.org/acme"), or the host of a site. The v1 endpoint answers the accesses of a managed
+  // account in every product, also on the sites of other organizations, and a URL does not tell such a site
+  // from a site the organization no longer has, so an access without a workspace of the organization is
+  // skipped (see resolveAccess).
   resolveV1Accesses(productAccess, workspaces) {
     var catalog = workspaces.catalog;
     return this.uniqueAccesses(productAccess.map((access) => {
@@ -563,16 +569,16 @@ app.importers.users = {
 
   // The workspace of an access, found by its ARI, by its product on its site, or as the only workspace of its
   // product without a site. An access of a deselected workspace is skipped, and so is an access to a product
-  // its site no longer has: Atlassian keeps the activity of its users, who have no access to it. An access the
-  // organization has no workspace for is imported only when all products are selected: under a removed site
-  // member when it names a site — by the cloud id of a v2 access or the URL of a v1 access, as Atlassian keeps
-  // the access to a deleted site or sandbox — and under the "(no site)" member otherwise. The reference is
-  // what the access names its workspace by: the cloudId or the ari of a v2 access, the url of a v1 access.
+  // its site no longer has: Atlassian keeps the activity of its users, who have no access to it. A v2 access
+  // the organization has no workspace for is imported only when all products are selected: under a removed
+  // site member when it names a site by its cloud id, as Atlassian keeps the access to a deleted site or
+  // sandbox, and under the "(no site)" member otherwise. The reference is what the access names its workspace
+  // by: the cloudId or the ari of a v2 access, the url of a v1 access.
   resolveAccess(productKey, workspace, site, lastActive, workspaces, reference = {}) {
     if (!workspace && site) workspace = site.byProduct[productKey] || null;
     if (!workspace) workspace = this.onlyStandaloneWorkspace(productKey, reference, workspaces);
     if (workspace) site = workspace.site;
-    var removedSite = !site ? reference.cloudId || reference.url || null : null;
+    var removedSite = !site ? reference.cloudId || null : null;
 
     var resolved = {
       productKey: productKey,
@@ -583,7 +589,8 @@ app.importers.users = {
 
     var selected = false;
     if (workspace) selected = app.importers.workspaces.isSelected(workspaces, workspace);
-    else if (!site) selected = workspaces.selectAll;
+    // Only a v1 access names its workspace by a URL.
+    else if (!site && !("url" in reference)) selected = workspaces.selectAll;
     if (!selected) {
       resolved.skipped = true;
       return resolved;
@@ -599,13 +606,13 @@ app.importers.users = {
     return resolved;
   },
 
-  // The only workspace of a product without a site stands in for an access that names no other workspace: a
-  // Studio access names its site, the Studio workspace has none, and a Trello workspace answers no URL to
-  // compare the URL of a v1 access with. An access naming another ARI or URL belongs to a workspace the
-  // organization no longer has.
+  // The only workspace of a product without a site stands in for a v2 access that names no other workspace: a
+  // Studio access names its site, the Studio workspace has none. An access naming another ARI belongs to a
+  // workspace the organization no longer has. A v1 access is not resolved so: a Trello workspace answers no URL
+  // to compare the URL of a v1 access with, which can name a Trello workspace of another organization.
   onlyStandaloneWorkspace(productKey, reference, workspaces) {
     var standalone = workspaces.catalog.standaloneByProduct[productKey] || [];
-    if (standalone.length !== 1 || reference.ari || (reference.url && standalone[0].url)) return null;
+    if (standalone.length !== 1 || reference.ari || "url" in reference) return null;
 
     return standalone[0];
   },

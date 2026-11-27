@@ -57,7 +57,7 @@ describe("app.importers.users", () => {
       expect(accesses[1].skipped).toBe(true);
       expect(accesses[2].skipped).toBe(true);
       expect(accesses[2].workspaceKey).toBe("bitbucket/workspace/ws-bitbucket");
-      // A product the organization has no workspace for is imported only when all products are selected.
+      // A product the organization has no workspace for is skipped.
       expect(accesses[3].skipped).toBe(true);
       expect(siteNames()).toEqual(["acme.atlassian.net"]);
     });
@@ -73,7 +73,8 @@ describe("app.importers.users", () => {
       expect(accesses[0].workspaceKey).toBe("beacon/site/site-acme");
     });
 
-    test("resolves the only workspace of a product without a site only for an access naming no other one", () => {
+    // The Trello workspace answers no URL to tell its own v1 access from one of another organization.
+    test("does not resolve an access to the only workspace of a product without a site", () => {
       var context = workspacesContext(["(all)"]);
 
       var accesses = app.importers.users.resolveV1Accesses([
@@ -81,23 +82,37 @@ describe("app.importers.users", () => {
         {key: "bitbucket", url: "https://bitbucket.org/acme-old", last_active: "2026-05-01T10:00:00Z"}
       ], context);
 
-      expect(_.sortBy(accesses, "productKey").map((access) => [access.productKey, access.siteKey])).toEqual([
-        ["bitbucket", "removed/bitbucket.org/acme-old"],
-        ["trello", "trello/workspace/ws-trello"]
+      expect(_.sortBy(accesses, "productKey").map((access) =>
+        [access.productKey, access.siteKey, access.skipped])).toEqual([
+        ["bitbucket", null, true],
+        ["trello", null, true]
       ]);
     });
 
-    test("imports the access of a removed site under its URL when all products are selected", () => {
+    // The URL of a site of another organization, which a managed account uses, looks the same as the URL of a
+    // removed site.
+    test("skips an access naming no site of the organization also when all products are selected", () => {
       var context = workspacesContext(["(all)"]);
 
       var accesses = app.importers.users.resolveV1Accesses([
-        {key: "jira-software", url: "https://sandbox.atlassian.net", last_active: "2026-03-01T10:00:00Z"}
+        {key: "jira-software", url: "https://sandbox.atlassian.net", last_active: "2026-03-01T10:00:00Z"},
+        {key: "confluence", url: "https://other-company.atlassian.net", last_active: "2026-04-01T10:00:00Z"}
       ], context);
 
-      expect(accesses[0].skipped).toBeUndefined();
-      expect(accesses[0].siteKey).toBe("removed/sandbox.atlassian.net");
-      expect(siteNames()).toContain("sandbox.atlassian.net (removed)");
-      expect(siteNames()).not.toContain("(no site)");
+      expect(accesses.map((access) => access.skipped)).toEqual([true, true]);
+      expect(siteNames().filter((name) => /\(removed\)|\(no site\)/.test(name))).toEqual([]);
+    });
+
+    test("resolves the site by a product URL without the scheme", () => {
+      var context = workspacesContext(["site/site-acme"]);
+
+      var accesses = app.importers.users.resolveV1Accesses([
+        {key: "jira", url: "acme.atlassian.net", last_active: "2026-09-01T08:00:00Z"},
+        {key: "beacon", url: "//detect.atlassian.com/w/acme-beacon/", last_active: "2026-09-01T08:00:00Z"}
+      ], context);
+
+      expect(accesses.map((access) => access.workspaceKey)).toEqual(
+        ["jira-software/site/site-acme", "beacon/site/site-acme"]);
     });
   });
 
@@ -226,6 +241,28 @@ describe("app.importers.users", () => {
       ]}, context, {byAccountId: {}, errors: {}});
 
       expect(user.accesses.map((access) => access.productKey)).toEqual(["jira-software"]);
+    });
+
+    test("imports the Trello access of a v1 user found by its access search without the v1 activity", () => {
+      var context = workspacesContext(["(all)"]);
+      var trello = context.catalog.byAri["ari:cloud:trello::workspace/ws-trello"];
+      var v1User = {account_id: "acc-dave", product_access: [
+        {key: "trello", url: "https://trello.com/w/other-company", last_active: "2026-09-01T08:00:00Z"},
+        {key: "jira-software", url: "https://acme.atlassian.net", last_active: "2026-08-01T08:00:00Z"}
+      ]};
+
+      var notFound = app.importers.users.fromOrgUser(v1User, context, {byAccountId: {}, errors: {}});
+      expect(notFound.accesses.filter((access) => !access.skipped).map((access) => access.productKey)).
+        toEqual(["jira-software"]);
+      expect(notFound.lastActive).toBe("2026-08-01T08:00:00Z");
+
+      context.productUsers = {"acc-dave": {[trello.key]: trello}};
+      context.workspacesWithUsers = app.importers.directory.workspacesWithUsers(context.productUsers);
+      var found = app.importers.users.fromOrgUser(v1User, context, {byAccountId: {}, errors: {}});
+      expect(found.accesses.filter((access) => !access.skipped).
+        map((access) => [access.workspaceKey, access.lastActive]).sort()).toEqual(
+        [["jira-software/site/site-acme", "2026-08-01T08:00:00Z"], [trello.key, null]]);
+      expect(found.lastActive).toBe("2026-08-01T08:00:00Z");
     });
 
     test("keeps the activity of a revoked access in the last activity of the user", () => {

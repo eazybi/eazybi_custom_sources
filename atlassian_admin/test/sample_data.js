@@ -414,6 +414,10 @@ mock.get(`/admin/v2/orgs/${ORG_ID}/directories`, {json: {
   links: {self: `https://api.atlassian.com/admin/v2/orgs/${ORG_ID}/directories`}
 }});
 
+// The check of every role on all the workspaces together finds a holder, so that every role is searched per
+// workspace. The searches mocked after it take precedence.
+mock.post(SEARCH_PATH, {json: {data: [searchResult(people[0])], links: {self: SEARCH_URL}}});
+
 mockSearch({expand: ["platformRoles", "groups", "productAccess"]}, people.map(directoryUser), "users");
 
 // The users of every workspace with any role, and the holders of every role. Atlassian answers nobody for the

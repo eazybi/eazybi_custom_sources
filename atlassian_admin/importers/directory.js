@@ -61,8 +61,9 @@ app.importers.directory = {
   },
 
   // The role ids of every user on every selected workspace, by account id and workspace key, with one search
-  // per role. The admin role is searched on the deselected workspaces too, because the Product admin
-  // member of the Admin Role dimension is an admin of any product.
+  // per role and workspace. A role nobody holds on any of the workspaces is not searched per workspace, as most
+  // organizations use only a few of the roles. The admin role is searched on the deselected workspaces too,
+  // because the Product admin member of the Admin Role dimension is an admin of any product.
   collectProductRoles(directories, workspaces) {
     var productRoles = {};
     for (let role of app.api.PRODUCT_ROLES) {
@@ -72,7 +73,9 @@ app.importers.directory = {
         importName: "product roles",
         objectName: role.name,
         error: `The ${role.name} role holders of the products could not be read`,
-        search: (directoryId, workspace) => app.api.getRoleAccountIds(directoryId, workspace.aris, [role.id])
+        search: (directoryId, workspace) => app.api.getRoleAccountIds(directoryId, workspace.aris, [role.id]),
+        anyFound: (directoryId, searchedWorkspaces) => app.api.hasRoleHolders(directoryId,
+          _.flatten(searchedWorkspaces.map((workspace) => workspace.aris)), [role.id])
       };
       let holders = this.collectWorkspaceUsers(directories, searched, collection);
       Object.keys(holders).forEach((accountId) => {
@@ -90,10 +93,11 @@ app.importers.directory = {
     return _.flatten(workspaces.catalog.sites.map((site) => site.workspaces));
   },
 
-  // One search per directory and workspace. Returns the found workspaces by account id and workspace key.
-  // A search the API answers with an error, also after the retries of eazyBI, fails the import before any
-  // user is written: the users would be imported without the product access and the roles it did not find,
-  // and the import replaces the stored rows of every user it imports.
+  // One search per directory and workspace, skipped in a directory whose collection.anyFound check of all the
+  // workspaces together finds nobody. Returns the found workspaces by account id and workspace key. A search
+  // the API answers with an error, also after the retries of eazyBI, fails the import before any user is
+  // written: the users would be imported without the product access and the roles it did not find, and the
+  // import replaces the stored rows of every user it imports.
   collectWorkspaceUsers(directories, searchedWorkspaces, collection) {
     var usersWorkspaces = {};
     if (directories.length === 0 || searchedWorkspaces.length === 0) return usersWorkspaces;
@@ -101,15 +105,13 @@ app.importers.directory = {
     logger.startImport(collection.importName, collection.objectName);
     var count = 0;
     for (let directory of directories) {
-      for (let workspace of searchedWorkspaces) {
-        let accountIds;
-        try {
-          accountIds = collection.search(directory.directoryId, workspace);
-        } catch (error) {
-          source.checkCanceling();
-          throw new Error(`${collection.error}: ${error.message}`);
-        }
+      // The check of a single workspace would only repeat its search.
+      let checked = collection.anyFound && searchedWorkspaces.length > 1;
+      if (checked && !this.searchOrFail(collection, () =>
+        collection.anyFound(directory.directoryId, searchedWorkspaces))) continue;
 
+      for (let workspace of searchedWorkspaces) {
+        let accountIds = this.searchOrFail(collection, () => collection.search(directory.directoryId, workspace));
         accountIds.forEach((accountId) => {
           var entry = usersWorkspaces[accountId] || (usersWorkspaces[accountId] = {});
           if (!entry[workspace.key]) count++;
@@ -120,6 +122,15 @@ app.importers.directory = {
     logger.finishImport(collection.importName, count);
 
     return usersWorkspaces;
+  },
+
+  searchOrFail(collection, search) {
+    try {
+      return search();
+    } catch (error) {
+      source.checkCanceling();
+      throw new Error(`${collection.error}: ${error.message}`);
+    }
   },
 
   // "ari:cloud:identity::group/<uuid>" — the uuid is what the Atlassian Administration group URL takes.

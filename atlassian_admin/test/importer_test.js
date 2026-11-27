@@ -102,6 +102,7 @@ describe("app.importer.importAll", () => {
       ]);
     });
 
+    // Dave, a managed account that only the v1 users answer, has access to no selected product.
     test("imports the users with their role and status", () => {
       expect(dwh.dimensions.users.rows({
         columns: ["account_id", "display_name", "admin_role", "status"],
@@ -110,8 +111,7 @@ describe("app.importer.importAll", () => {
         {account_id: "acc-alice", display_name: "Alice Admin", admin_role: "Org admin", status: "Active"},
         {account_id: "acc-bob", display_name: "Bob Builder", admin_role: "Product admin", status: "Active"},
         {account_id: "acc-carol", display_name: "Carol Gone", admin_role: "No admin role",
-          status: "Deactivated"},
-        {account_id: "acc-dave", display_name: "Dave Distant", admin_role: "No admin role", status: "Active"}
+          status: "Deactivated"}
       ]);
     });
 
@@ -122,8 +122,7 @@ describe("app.importer.importAll", () => {
       })).toEqual([
         {_source_id: "acc-alice", users_count: 1, active_users: 1, inactive_users: null},
         {_source_id: "acc-bob", users_count: 1, active_users: 1, inactive_users: null},
-        {_source_id: "acc-carol", users_count: 1, active_users: null, inactive_users: 1},
-        {_source_id: "acc-dave", users_count: 1, active_users: 1, inactive_users: null}
+        {_source_id: "acc-carol", users_count: 1, active_users: null, inactive_users: 1}
       ]);
     });
 
@@ -172,7 +171,7 @@ describe("app.importer.importAll", () => {
       expect(olap.results(`
         SELECT [Admin Role].[Admin Role].Members ON ROWS, [Measures].[Users] ON COLUMNS
         FROM [Atlassian Admin]
-      `)).toEqual([["Org admin", 1], ["Product admin", 1], ["No admin role", 2]]);
+      `)).toEqual([["Org admin", 1], ["Product admin", 1], ["No admin role", 1]]);
     });
 
     test("aggregates the users by their org groups", () => {
@@ -266,9 +265,10 @@ describe("app.importer.importAll", () => {
     });
 
     test("reports the import progress", () => {
-      // The directory answers three of the four organization users, and the v1 list the fourth one.
+      // The directory answers three of the four organization users, and the v1 list the fourth one, who has
+      // access to no selected product.
       expect(importRun.statusMessages()).toContain("Importing users, 3 imported (75%)");
-      expect(importRun.statusMessages()).toContain("Importing users, 4 imported (100%)");
+      expect(importRun.statusMessages()).toContain("Importing users, 3 imported (100%)");
       expect(importRun.objectFailures()).toEqual([]);
     });
   });
@@ -422,6 +422,16 @@ describe("app.importer.importAll", () => {
       expect(dwh.measures.product_access.rows({columns: ["_source_id"]}).
         filter((row) => row._source_id === "acc-alice")).toHaveLength(5);
     });
+
+    test("imports a managed account that only the v1 users answer with access to a selected product", () => {
+      mock.sourceSelection(["jira-software/site/site-gamma"]);
+
+      importRun.run();
+
+      expect(dwh.dimensions.users.lookupId({account_id: "acc-dave"})).not.toBeNull();
+      expect(dwh.measures.product_access.rows({columns: ["_source_id"]}).
+        filter((row) => row._source_id === "acc-dave")).toHaveLength(1);
+    });
   });
 
   // The v1 list alone would import the users without their admin roles and groups.
@@ -495,8 +505,7 @@ describe("app.importer.importAll", () => {
       })).toEqual([
         {account_id: "acc-alice", cf_department: "Support", cf_mfa_enabled: "Yes"},
         {account_id: "acc-bob", cf_department: "Development", cf_mfa_enabled: "No"},
-        {account_id: "acc-carol", cf_department: null, cf_mfa_enabled: null},
-        {account_id: "acc-dave", cf_department: null, cf_mfa_enabled: null}
+        {account_id: "acc-carol", cf_department: null, cf_mfa_enabled: null}
       ]);
       var aliceAddedToOrg = dwh.dimensions.users.rows({
         columns: ["cf_added_to_org"], orderBy: "account_id"
@@ -560,6 +569,44 @@ describe("app.importer.importAll", () => {
     });
   });
 
+  describe("with a product role nobody holds", () => {
+    var checkedAris;
+
+    beforeAll(() => {
+      mockOrganization();
+      checkedAris = {};
+      mock.spyOn(app.api, "hasRoleHolders").mockImplementation((directoryId, aris, roleIds) => {
+        checkedAris[roleIds[0]] = aris;
+        return roleIds[0] !== "atlassian/guest";
+      });
+
+      importRun.run();
+    });
+
+    test("checks every role on all the searched workspaces together", () => {
+      expect(_.keys(checkedAris).sort()).toEqual(ROLE_IDS.slice().sort());
+      expect(checkedAris["atlassian/guest"].slice().sort()).toEqual(
+        ["ari:cloud:beacon::site/site-acme", "ari:cloud:cmdb::site/site-acme", "ari:cloud:confluence::site/site-acme",
+          "ari:cloud:jira-software::site/site-beta"].concat(ACME_JIRA_ARIS, ["ari:cloud:trello::workspace/ws-trello"]).
+          sort());
+      // The admin role is checked on the deselected workspaces too.
+      expect(checkedAris["atlassian/admin"]).toHaveLength(_.flatten(WORKSPACE_ARIS).length);
+    });
+
+    test("searches the role on no workspace", () => {
+      var roleSearches = (roleId) => mock.requests().filter((request) => request.path === SEARCH_PATH &&
+        JSON.stringify((JSON.parse(request.body || "{}").roleIds) || []) === JSON.stringify([roleId])).length;
+
+      expect(roleSearches("atlassian/guest")).toBe(0);
+      expect(roleSearches("atlassian/basic")).toBeGreaterThan(0);
+    });
+
+    test("imports the roles of the other searches", () => {
+      expect(dwh.dimensions.product_roles.rows({columns: ["role_key"]}).map((row) => row.role_key).sort()).
+        toEqual(["atlassian/admin", "atlassian/user"]);
+    });
+  });
+
   // Without the product roles, the licensed users come from one search of the user and the admin roles.
   describe("without the product roles", () => {
     beforeAll(() => {
@@ -580,7 +627,7 @@ describe("app.importer.importAll", () => {
     test("imports no product roles", () => {
       expect(dwh.dimensions.product_roles.rows()).toEqual([]);
       expect(dwh.dimensions.users.rows({columns: ["admin_role"]}).map((row) => row.admin_role).sort()).
-        toEqual(["No admin role", "No admin role", "No admin role", "Org admin"]);
+        toEqual(["No admin role", "No admin role", "Org admin"]);
     });
   });
 

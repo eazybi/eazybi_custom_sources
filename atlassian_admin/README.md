@@ -23,8 +23,11 @@ such as Guard Detect or Rovo — and the products that have no site, such as a B
 site to import all of its products, also the ones added to it later, select single products, or use
 **Select all** to import every product of the organization.
 
-All users of the organization are imported. The selected products decide whose product access and which
-licenses are imported: access to a product that is not selected is left out. Access to a site the
+All users of the organization directories are imported, with their groups and admin roles. The managed
+accounts (the Atlassian accounts of the verified domains of the organization) that are in no directory are
+imported only when they have access to a selected product.
+
+The selected products decide which product access and licenses are imported. Access to a site the
 organization no longer has is imported only when all products are selected, under a removed site (see the
 Site dimension), and so is access that names no site, under the **(no site)** member. A product that a site
 of the organization no longer has is left out, although Atlassian keeps the last activity of its users.
@@ -46,19 +49,16 @@ organization the data is imported from.
 
 ## Import options
 
-- **Import product roles** — imports the roles of the users on every selected product into the
-  **Product Role** dimension and fills the **Product admins** measure, with one extra request per role
-  and product. The admin role is also requested for the products that are not selected, so that the
-  Admin Role dimension finds the admins of any product. A role counts whether it is assigned to the user
-  directly or through a group. The **Product users by product role** and **Admins by product** sample
-  reports show them. Without the option the Admin Role dimension tells apart only org admins, site admins
-  and the users without an admin role.
+- **Import product roles** — imports the roles of the users on the selected products into the **Product
+  Role** dimension and the **Product admins** measure, which the **Product users by product role** and
+  **Admins by product** sample reports show. It makes the import longer. Without it, the Admin Role
+  dimension tells apart only org admins, site admins and the users without an admin role.
 
 ## Dimensions
 
-- **User** — every user of the organization directories and every managed account, with the email, account
-  type, status, role and last active time as properties. Members link to the user in Atlassian
-  Administration.
+- **User** — every user of the organization directories and every managed account with access to a selected
+  product, with the email, account type, status, role and last active time as properties. Members link to
+  the user in Atlassian Administration.
 - **Admin Role** — the highest admin role of the user in the organization: Org admin, Site admin, Product
   admin (an admin of any product) or No admin role. Use **Product Role** for the roles on one product.
 - **User Status** — Active, Suspended, Not invited, Deactivated, For deletion or Closed, and (unknown)
@@ -73,8 +73,7 @@ organization the data is imported from.
   products without a site, named by their address (a Bitbucket workspace) or name. Products of the same
   name, such as two Studio workspaces, show the start of their workspace id after the name. Atlassian keeps
   the product access of the users to a site the organization no longer has, such as a deleted sandbox. With
-  all products selected, such a site is a member of its own marked **(removed)**, named by its cloud id, or
-  by its address when Atlassian answers no cloud id for the access.
+  all products selected, such a site is a member of its own marked **(removed)**, named by its cloud id.
 - **Product** — Jira, Jira Service Management, Confluence, Assets, Bitbucket and the other products.
 - **Plan** — the license plan of the product workspace: Free, Standard, Premium or Enterprise.
 - **Inactivity interval** — the days since the last activity of a user in a product, counted at every
@@ -88,8 +87,9 @@ organization the data is imported from.
   So the access to a product of a site is Not tracked while none of its users with the same license state,
   licensed or not, has any activity in it, and Tracked from the first activity on.
 - **Time** — the last activity time of a user in the selected products (user measures) or of a user in a
-  product (product access measures), and the workspace creation time (license measures). The access to a product the user never
-  used, or whose activity Atlassian does not track, has no time and counts only in the **All Times** total.
+  product (product access measures), and the workspace creation time (license measures). The access to a
+  product the user never used, or whose activity Atlassian does not track, has no time and counts only in
+  the **All Times** total.
 
 ## Measures
 
@@ -113,8 +113,8 @@ organization the data is imported from.
   and in any of the selected products. The activity in a product that is not selected is not imported, also
   not into the last activity of the user.
 - **Product inactive days**, **User inactive days** — the whole days since the last activity of the user in
-  the product, and in any of the selected products. They are empty when there is no activity to count from: a product the
-  user never used, or whose activity Atlassian does not track.
+  the product, and in any of the selected products. They are empty when there is no activity to count from:
+  a product the user never used, or whose activity Atlassian does not track.
 - **Workspaces** — the selected products, one per product of a site.
 - **License seats** — the licensed seats of a product, where Atlassian reports them (see the notes).
 - **Remaining seats** — the license seats left after the product users.
