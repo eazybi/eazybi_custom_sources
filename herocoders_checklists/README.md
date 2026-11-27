@@ -79,11 +79,3 @@ The checklist item rows are imported after the Jira issues: a full import reads 
 projects with a Checklist Text together with their changelog, an incremental import the issues updated since the
 previous import (with one day of margin). The issue properties are imported together with the issues. Run a full reimport after changing
 *Statuses counted as completed*.
-
-## Tests
-
-The tests in `test/` use the eazyBI custom source app test API with a simulated Jira Cloud instance. Run them with
-`eazybi custom-source-apps run-tests herocoders_checklists`. `test/jira_import_test.js` runs the full Jira import
-with the addon, and `test/sample_data.js` generates the sample data — two projects of issues with checklists and the
-Checklist Text changes which complete and reopen their items — which
-`eazybi custom-source-apps import-sample-data herocoders_checklists -a <account id>` imports.

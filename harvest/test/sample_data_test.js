@@ -7,8 +7,6 @@ var LAST_12_MONTHS = "[Time].[Last 12 months]";
 // The total of a cube is read on the All member of a dimension other than Time, which the WHERE clause may
 // name.
 var TOTAL_MEMBERS = {[TIMESHEETS]: "[Person].DefaultMember", [INVOICES]: "[Invoice Status].DefaultMember"};
-// The last day of the capacity as the import answers it, before any test pins it.
-var LAST_DAY_OF = app.importers.capacity.lastDayOf;
 
 // The names of the members of the set which have a value of the measure.
 function membersWith(cube, set, measure, where) {
@@ -26,9 +24,6 @@ function totalOf(cube, measure, where) {
 
 describe("sample data", () => {
   beforeAll(() => {
-    // The tests which import the fixture account pin the last day of the capacity, and a spy stays for the
-    // test files after them.
-    mock.spyOn(app.importers.capacity, "lastDayOf").mockImplementation(LAST_DAY_OF);
     mock.sampleData();
     importRun.run();
   });

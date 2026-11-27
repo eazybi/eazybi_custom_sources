@@ -306,7 +306,3 @@ continues by itself.
 |---|---|---|
 | `api_timeout_in_seconds` | 120 | raise it when Harvest is slow to answer for a large account |
 | `max_concurrent_requests` | 3 | lower it to 1 when imports often wait for the rate limit |
-
-## License
-
-MIT — see [LICENSE](LICENSE).

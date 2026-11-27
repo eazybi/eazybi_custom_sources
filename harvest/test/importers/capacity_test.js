@@ -1,6 +1,4 @@
 var STARTED_AT = "2026-12-20T10:00:00Z";
-// The last day of the capacity as the import answers it, before any test pins it.
-var LAST_DAY_OF = app.importers.capacity.lastDayOf;
 
 // A Harvest user created on Monday, 21 December 2026, available 35 hours a week.
 function user(attributes) {
@@ -14,9 +12,6 @@ function user(attributes) {
 // which `tracked` lists as [user id, spent date] pairs, and removes the rows of the previous check.
 function importCapacity(users, options) {
   options = options || {};
-  // The tests which import the fixture account pin the last day of the capacity, and a spy stays for the
-  // test files after them.
-  mock.spyOn(app.importers.capacity, "lastDayOf").mockImplementation(LAST_DAY_OF);
   mock.sourceParams({api_token: "secret-token"});
   mock.get("https://id.getharvest.com/api/v2/accounts",
     {json: {accounts: [{id: "1234567", name: "Acme", product: "harvest"}]}});

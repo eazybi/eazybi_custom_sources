@@ -138,7 +138,3 @@ snapshot of your account, so an activity you deleted in Runkeeper disappears fro
 export, and one you changed is imported with its changes. A month that has no activities in the new
 export is emptied, so always export the whole period — an export of the last months only would remove
 the earlier ones.
-
-## License
-
-MIT — see [LICENSE](LICENSE).

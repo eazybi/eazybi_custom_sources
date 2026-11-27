@@ -245,7 +245,3 @@ Advanced settings worth knowing:
 
 Changing `skip_conversations` does not clear the incremental import state, so a conversation already
 imported before it was added stays until the next full reimport.
-
-## License
-
-MIT — see [LICENSE](LICENSE).

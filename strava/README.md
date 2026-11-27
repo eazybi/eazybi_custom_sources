@@ -156,7 +156,3 @@ snapshot of your account, so an activity you deleted in Strava disappears from e
 export, and one you changed is imported with its changes. A month that has no activities in the new
 export is emptied. An export whose `activities.csv` is empty fails the import and keeps the imported
 data.
-
-## License
-
-MIT — see [LICENSE](LICENSE).

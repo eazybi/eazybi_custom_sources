@@ -220,7 +220,3 @@ one repository at a time, so a repository that fails during a reimport loses no 
 
 A full page of 25 pull requests with all of its connections costs about 2 points of the 5000 points an
 hour GitHub allows, so an import reaches the limit together with whatever else uses the same token.
-
-## License
-
-MIT — see [LICENSE](LICENSE).
