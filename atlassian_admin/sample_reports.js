@@ -258,7 +258,7 @@ app.defineSampleReports((samples) => {
         },
         pages: {dimensions: [{name: "Site", duplicate: true, selected_set: ["[Site].DefaultMember"]}]},
         options: {nonempty: true},
-        view: {current: "bar_chart", bar_chart: {stacked: true}}
+        view: {current: "bar_chart", bar_chart: {stacked: true, show_full_caption: ["Site"]}}
       }
     });
   } else {

@@ -4,6 +4,13 @@ All notable changes to the Atlassian Admin custom source application are documen
 follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.1] - 2026-12-02
+
+### Fixed
+
+- The legend of the Admins by product sample report shows the full site names instead of cutting them at 30
+  characters.
+
 ## [1.2.0] - 2026-11-25
 
 ### Changed

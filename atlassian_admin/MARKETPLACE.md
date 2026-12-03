@@ -10,6 +10,9 @@ Analyze the users, admin roles, product access and license usage of your Atlassi
 - Count the active and inactive users of every group, and by user profile attributes such as the
   department.
 
+Watch [the overview video](https://www.youtube.com/watch?v=IfEOSqOpzpc) to see how the app analyzes the users
+and license activity of your Atlassian organization in eazyBI.
+
 ## Sample reports
 
 ### Users overview

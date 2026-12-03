@@ -3,7 +3,7 @@ app.defineApplication({
   name: "Atlassian Admin",
   description: "Imports the users of an Atlassian organization with their admin roles, groups, product" +
     " access and the license plans and seats of the selected Atlassian products.",
-  version: "1.2.0",
+  version: "1.2.1",
   author: "eazyBI",
   license: "MIT",
   defaultCubeName: "Atlassian Admin",
